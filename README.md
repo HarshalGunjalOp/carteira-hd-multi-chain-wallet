@@ -1,29 +1,79 @@
-# Create T3 App
+# Carteira
 
-This is a [T3 Stack](https://create.t3.gg/) project bootstrapped with `create-t3-app`.
+**Carteira** (pronounced: kar-TAY-rah) is a personal HD (Hierarchical Deterministic) blockchain wallet generator that allows you to create and manage wallets for multiple blockchains from a single master seed phrase.
 
-## What's next? How do I make an app with this?
+## About the Name
 
-We try to keep this project as simple as possible, so you can start with just the scaffolding we set up for you, and add additional things later when they become necessary.
+The name "Carteira" comes from the Portuguese translation of the word "wallet". Just like a physical wallet holds your money and cards, Carteira securely manages your cryptocurrency keys across different blockchains.
 
-If you are not familiar with the different technologies used in this project, please refer to the respective docs. If you still are in the wind, please join our [Discord](https://t3.gg/discord) and ask for help.
+## Features
 
-- [Next.js](https://nextjs.org)
-- [NextAuth.js](https://next-auth.js.org)
-- [Prisma](https://prisma.io)
-- [Drizzle](https://orm.drizzle.team)
-- [Tailwind CSS](https://tailwindcss.com)
-- [tRPC](https://trpc.io)
+- **HD Wallet Generation**: Generate wallets using BIP39 mnemonic seed phrases
+- **Multi-Blockchain Support**: Create wallets for Solana, Ethereum, and Bitcoin simultaneously
+- **Single Master Seed**: All wallets derive from one master seed phrase using standard BIP derivation paths
+- **Secure by Default**: Private keys are hidden by default with optional reveal
+- **Easy Copy**: One-click copy for seed phrases and public keys
+- **Modern UI**: Built with Next.js, React, and shadcn/ui components
+- **Dark Mode**: Beautiful dark theme with smooth transitions
 
-## Learn More
+## Supported Blockchains
 
-To learn more about the [T3 Stack](https://create.t3.gg/), take a look at the following resources:
+- **Solana**: Native SegWit addresses (BIP44 path: `m/44'/501'/{index}'/0'`)
+- **Ethereum**: Standard HD wallet addresses (BIP44 path: `m/44'/60'/0'/0/{index}`)
+- **Bitcoin**: Native SegWit addresses starting with `bc1` (BIP84 path: `m/84'/0'/0'/0/{index}`)
 
-- [Documentation](https://create.t3.gg/)
-- [Learn the T3 Stack](https://create.t3.gg/en/faq#what-learning-resources-are-currently-available) — Check out these awesome tutorials
+## Getting Started
 
-You can check out the [create-t3-app GitHub repository](https://github.com/t3-oss/create-t3-app) — your feedback and contributions are welcome!
+### Prerequisites
 
-## How do I deploy this?
+- [Bun](https://bun.sh) (v1.3.5 or higher)
+- Node.js 20+ (if not using Bun)
 
-Follow our deployment guides for [Vercel](https://create.t3.gg/en/deployment/vercel), [Netlify](https://create.t3.gg/en/deployment/netlify) and [Docker](https://create.t3.gg/en/deployment/docker) for more information.
+### Installation
+
+```bash
+# Install dependencies
+bun install
+
+# Run development server
+bun run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Build for Production
+
+```bash
+bun run build
+bun run start
+```
+
+## Usage
+
+1. **Generate New Wallet**: Leave the seed phrase input blank and click "Generate Wallet" to create a new BIP39 mnemonic
+2. **Import Existing Wallet**: Paste your existing seed phrase and click "Generate Wallet"
+3. **View Seed Phrase**: Click on the "Seed Phrase" dropdown and click the blurred area to reveal
+4. **Add More Wallets**: Click "Add Wallet" to generate additional accounts from the same master seed
+5. **View Private Keys**: Click the eye icon next to any private key to reveal it
+6. **Copy Keys**: Click the copy icon to copy any public key or seed phrase
+
+## Security Notes
+
+**Important**: This is a client-side wallet generator. Your seed phrases and private keys are never transmitted over the network. However, always:
+
+- Keep your seed phrase secure and private
+- Never share your seed phrase or private keys
+- Use this tool in a secure, private environment
+- Consider using a hardware wallet for large amounts
+
+## Tech Stack
+
+- **Framework**: Next.js 15 with React 19
+- **Styling**: Tailwind CSS
+- **UI Components**: shadcn/ui (Radix UI)
+- **Crypto Libraries**: 
+  - `bip39` - Mnemonic generation
+  - `ethers` - Ethereum wallet generation
+  - `@solana/web3.js` - Solana wallet generation
+  - `bitcoinjs-lib` - Bitcoin wallet generation
+
