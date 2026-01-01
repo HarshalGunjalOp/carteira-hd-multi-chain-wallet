@@ -1,0 +1,18 @@
+[build]
+  # Force Netlify to use Bun for the build
+  command = "bun run build"
+  publish = ".next"
+
+[build.environment]
+  # Tells Netlify which Bun version to use
+  BUN_VERSION = "latest"
+  # Ensures Next.js doesn't try to use standard Node behavior for some assets
+  NODE_VERSION = "20" 
+
+[[plugins]]
+  # Netlify's modern Next.js runtime
+  package = "@netlify/plugin-nextjs"
+
+[functions]
+  # IMPORTANT for WASM: Tells Netlify to include the .wasm file in the serverless function bundle
+  included_files = ["node_modules/tiny-secp256k1/**/*.wasm"]
